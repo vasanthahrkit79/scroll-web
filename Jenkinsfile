@@ -78,7 +78,7 @@ pipeline {
             steps {
                 sh '''
                 echo "🚀 Deploying to Kubernetes..."
-                microk8s kubectl -f $DEPLOY_FILE
+                microk8s kubectl apply -f $DEPLOY_FILE
                 echo "Waiting for pods to stabilize..."
                 sleep 20
                 microk8s kubectl get pods
