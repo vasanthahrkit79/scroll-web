@@ -78,10 +78,10 @@ pipeline {
             steps {
                 sh '''
                 echo "🚀 Deploying to Kubernetes..."
-                kubectl apply -f $DEPLOY_FILE
+                microk8s kubectl -f $DEPLOY_FILE
                 echo "Waiting for pods to stabilize..."
                 sleep 20
-                kubectl get pods
+                microk8s kubectl get pods
                 '''
             }
         }
@@ -90,10 +90,10 @@ pipeline {
             steps {
                 sh '''
                 echo "🌐 Applying Ingress for domain $DOMAIN ..."
-                kubectl apply -f $DEPLOY_FILE
+                microk8s kubectl apply -f $DEPLOY_FILE
                 echo "Waiting for ingress to be ready..."
                 sleep 20
-                kubectl get ingress
+                microk8s kubectl get ingress
                 echo "🔍 Verifying application availability..."
                 curl -I http://$DOMAIN || echo "⚠️ Could not verify via curl, please check browser."
                 echo "✅ Deployment complete! Access: http://$DOMAIN"
