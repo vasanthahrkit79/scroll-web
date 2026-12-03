@@ -4,7 +4,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'vasanthakumara79/test-dev:latest'
         DEPLOY_FILE  = 'deploy.yaml'
-        DOMAIN       = 'cicd-project.duckdns.org'
+        DOMAIN       = 'vasuduckling.duckdns.org'
     }
 
     stages {
